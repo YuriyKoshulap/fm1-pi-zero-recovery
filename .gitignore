@@ -1,0 +1,11 @@
+# Local firmware, flash dumps, and binaries
+*.bin
+*.fwsc
+*.uf2
+*.rpm
+fm1key-zero
+fm1key-zero-host
+fm1key-zero.c
+fm1key-zero-host.c
+FM1-backup/
+__pycache__/

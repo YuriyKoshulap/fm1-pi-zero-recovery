@@ -57,6 +57,8 @@ The Pi generated the recovery signal while its only USB data port remained in ga
 
 The Fedora USB-A and FM-1 USB-C ends share D+, D− and ground on the USB side of the resistors. Both VBUS leads are disconnected and individually insulated; the FM-1 operates on its charged battery. The flat cable had nonstandard wire colors, so contacts were identified by continuity rather than color. This circuit is based on the upstream [fm1-revive](https://github.com/broecker/fm1-revive) design.
 
+![Split-host GPIO recovery circuit](docs/recovery-wiring.svg)
+
 ## What I adapted
 
 The upstream C recovery tool targeted the Raspberry Pi 3. I reviewed its assumptions and used AI-assisted source edits to adapt it to the Zero:

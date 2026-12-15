@@ -2,6 +2,8 @@
 
 **Completed:** December 14, 2026 · **Outcome:** Firmware restored and normal sound and preset navigation confirmed.
 
+<img src="images/recovery-rig.webp" alt="Pi Zero recovery rig and FM-1" width="520">
+
 ## The story
 
 I recently bought an M-VAVE FM-1 synthesizer at a returns auction. It was advertised as power-tested, but I did not get around to testing it until more than two weeks after the auction. The display stayed black, the charging indicator was the only visible sign of life, and my Fedora computer could not detect the device over USB.
@@ -22,6 +24,12 @@ I had an unused Raspberry Pi Zero Rev 1.3 from 2015, a soldering iron, resistors
 | Enclosure | Closed | Never opened |
 
 The complete original flash was backed up before writing. The bootloader (16 KiB) and stock application (572 KiB) were installed and verified. A separate final flash read reported a valid application checksum, and I subsequently confirmed normal standalone operation, sound and preset navigation.
+
+**Before and after firmware verification**
+
+<img src="images/firmware-before.png" alt="Original application checksum failure" width="48%"> <img src="images/firmware-after.png" alt="Restored firmware, application checksum OK" width="48%">
+
+<img src="images/fm1-restored.webp" alt="Restored FM-1 in normal operation" width="520">
 
 ## Diagnosis and discovery
 
@@ -70,6 +78,8 @@ The upstream C recovery tool targeted the Raspberry Pi 3. I reviewed its assumpt
 The code compiled on the Pi with GCC. On the first recovery run, the ROM accepted the USB key after 17,529 packets. The program reported an oscillator-trim timeout at 8,000 ms, but Fedora successfully enumerated `4c4a:8057` / `WL80UBOOT1.00`. This was an important troubleshooting lesson: the actual host-side evidence mattered more than the program's timeout alone.
 
 I then used M-Flasher on Fedora to inspect and back up the flash, install the recovery-friendly m-bootloader and restore official firmware V15. The stock firmware does not imply the factory bootloader was restored: the replacement bootloader was deliberately retained for easier future recovery.
+
+[Photographs and terminal evidence](docs/photo-gallery.md)
 
 ## Reproducing the project
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-labelledby="title desc">
+<title id="title">Pi Zero to FM-1 recovery circuit</title><desc id="desc">GPIO23 through 220 ohms to D plus; GPIO24 through 220 ohms and GPIO25 through 2.2 kilohms to D minus; common ground. Fedora USB A and FM-1 USB C share these nodes. Both VBUS leads are isolated. Separate Pi USB Ethernet connection supplies Pi power and SSH.</desc>
+<rect width="920" height="420" fill="#fff"/>
+<g font-family="sans-serif" fill="#172536" font-size="15">
+<text x="24" y="30" font-size="22" font-weight="bold">FM-1 recovery · split-host wiring</text>
+<rect x="24" y="65" width="220" height="260" rx="8" fill="#f0f7f3" stroke="#427d62"/>
+<text x="40" y="90" font-weight="bold">Raspberry Pi Zero v1.3</text>
+<text x="40" y="127">Pin 16 · GPIO23</text><text x="40" y="182">Pin 18 · GPIO24</text><text x="40" y="237">Pin 22 · GPIO25</text><text x="40" y="292">Pin 14 · GND</text>
+<rect x="690" y="65" width="204" height="260" rx="8" fill="#f2f5f9" stroke="#6a819b"/>
+<text x="710" y="90" font-weight="bold">USB cable ends</text>
+<text x="710" y="127">D+ · A and C</text><text x="710" y="182">D− · A and C</text><text x="710" y="292">GND · A and C</text>
+<g fill="none" stroke="#2f3e4d" stroke-width="2.5">
+<path d="M244 122 H275 M371 122 H690"/>
+<path d="M244 177 H275 M371 177 H690"/>
+<path d="M244 232 H275 M371 232 H460 V177"/>
+<path d="M244 287 H690"/>
+</g>
+<g fill="#fff" stroke="#2f3e4d" stroke-width="2"><rect x="275" y="110" width="96" height="24"/><rect x="275" y="165" width="96" height="24"/><rect x="275" y="220" width="96" height="24"/></g>
+<g text-anchor="middle"><text x="323" y="127">220 Ω</text><text x="323" y="182">220 Ω</text><text x="323" y="237">2.2 kΩ</text></g>
+<circle cx="460" cy="177" r="5" fill="#2f3e4d"/>
+<text x="490" y="108" font-size="13">Shared D+ node</text><text x="490" y="162" font-size="13">Shared D− node</text><text x="490" y="276" font-size="13">Common ground</text>
+<text x="710" y="212" font-size="13">A → Fedora USB host</text><text x="710" y="233" font-size="13">C → FM-1 on battery</text><text x="710" y="253" font-size="13" fill="#a02e29">Both VBUS: insulated</text>
+<rect x="24" y="347" width="870" height="49" rx="7" fill="#f2f5f9" stroke="#6a819b"/>
+<text x="40" y="368" font-weight="bold">Separate cable: Fedora USB ↔ Pi micro-USB DATA</text><text x="40" y="386" font-size="13">USB Ethernet gadget mode provides SSH and power to the Pi; it does not supply VBUS to the FM-1.</text>
+</g></svg>
